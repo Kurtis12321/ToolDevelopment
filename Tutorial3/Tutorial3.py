@@ -14,8 +14,8 @@ surface=pygame.Surface((100,100))
 
 surface.fill((random.randrange(0, 255), random.randrange(0, 255), random.randrange(0, 255)))
 
-dvdlogo = pygame.image.load("dvd.png")
-dvdlogo = pygame.transform.scale(dvdlogo, (100, 100))
+dvdlogo = pygame.image.load("Y:\Documents\Git\ToolDevelopment\images\dvd.png").convert()
+#dvdlogo = pygame.transform.scale(dvdlogo, (100, 100))
 
 up = False
 right = False
