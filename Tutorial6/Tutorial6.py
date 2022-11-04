@@ -11,7 +11,6 @@ screen= pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HIGHT))
 pygame.display.set_caption('Tutorial4')
 screen.fill((255, 255, 255))
 clock = pygame.time.Clock()
-
 sky_surface= pygame.image.load('Y:/Documents/Git/ToolDevelopment/assets/images/sky.png').convert()
 ground_surface= pygame.image.load('Y:/Documents/Git/ToolDevelopment/assets/images/ground.png').convert()
 
