@@ -1,5 +1,4 @@
 import pygame
-import os
 
 import sprites.player as PlayerClass
 import sprites.base as BaseClass
@@ -21,7 +20,7 @@ m_screen.fill((255, 255, 255))
 pygame.display.set_caption('Missile Command')
 
 # Create player and bases
-m_player = PlayerClass.Player(50, 50, 'player')
+m_player = PlayerClass.Player(300, 350, 'player')
 m_bases = [G_NUM_BASES]
 
 # Create missiles
@@ -42,18 +41,24 @@ pygame.mouse.set_visible(False)
 # Game loop
 m_running = True
 while m_running:
+    m_hasFired = False
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             m_running = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if (event.button == 1):
-                m_playerMissile = PlayerMissileClass.PlayerMissile(m_player.rect.x, m_player.rect.y, m_crosshair.rect, 'playerMissile')
+            if event.button == 1:
+                m_playerMissile = PlayerMissileClass.PlayerMissile(m_player.rect.x, m_player.rect.y, pygame.mouse.get_pos(), 'playerMissile')
+                m_hasFired = True
 
     m_screen.fill((0, 255, 255))
 
     m_player.update()
     m_player.draw(m_screen)
+
+    if m_hasFired:
+        m_playerMissile.update()
+        m_playerMissile.draw(m_screen)
 
     #for i in range(G_NUM_BASES):
         #m_bases[i].update()
