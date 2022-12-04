@@ -8,6 +8,9 @@ G_yCoord = 0
 
 class PlayerMissile(pygame.sprite.Sprite):
 
+    #variable to hold the target location of the missile
+    targetLocation = pygame.math.Vector2(0, 0)
+
     def __init__(self, x, y, targetPoint, imgPath):
         super().__init__()
 

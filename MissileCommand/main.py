@@ -1,4 +1,5 @@
 import pygame
+import Utils
 
 import sprites.player as PlayerClass
 import sprites.base as BaseClass
@@ -19,8 +20,17 @@ m_screen.fill((255, 255, 255))
 
 pygame.display.set_caption('Missile Command')
 
+# Get the players name
+m_playerName = input('Enter your name: ')
+
+if (Utils.DoesSaveFileExist()):
+    m_saveDataFile = Utils.ReadSaveFile()
+
+
+    
+
 # Create player and bases
-m_player = PlayerClass.Player(300, 350, 'player')
+m_player = PlayerClass.Player(50, 50, 'player', m_saveDataFile)
 m_bases = [G_NUM_BASES]
 
 # Create missiles
